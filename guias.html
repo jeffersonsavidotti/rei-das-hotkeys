@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guias e Artigos - Rei das Hotkeys</title>
+    <meta name="description" content="Aprenda a otimizar sua gameplay com guias completos sobre hotkeys, scripts, HUDs e estratégias para todas as vocações de Tibia.">
+    <link rel="icon" href="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'title': ['"Cinzel Decorative"', 'cursive'], 'sans': ['"Open Sans"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('https://www.transparenttextures.com/patterns/dark-paths.png');">
+
+    <!-- Header e Navigation -->
+    <header class="py-6 text-center border-b-4 border-amber-800 shadow-lg bg-[#121212]">
+        <a href="index.html" class="group"><div class="flex items-center justify-center gap-4"><img src="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" alt="Logo Rei das Hotkeys" class="h-12 w-12"><h1 class="text-4xl md:text-5xl font-bold font-title text-yellow-400">Rei das Hotkeys</h1></div></a>
+    </header>
+    <nav class="bg-stone-800 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4"><div class="flex justify-center items-center py-3">
+            <div class="hidden md:flex space-x-6 text-lg">
+                <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Início</a>
+                <a href="knights.html" class="text-gray-300 hover:text-yellow-400 transition">Knights</a>
+                <a href="paladins.html" class="text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+                <a href="sorcerers.html" class="text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+                <a href="druids.html" class="text-gray-300 hover:text-yellow-400 transition">Druids</a>
+                <a href="guias.html" class="text-yellow-400 font-bold">Guias</a>
+            </div>
+            <div class="md:hidden"><button id="mobile-menu-button" class="text-white focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button></div>
+        </div></div>
+        <div id="mobile-menu" class="md:hidden hidden px-4 pb-3">
+            <a href="index.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Início</a>
+            <a href="knights.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Knights</a>
+            <a href="paladins.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+            <a href="sorcerers.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+            <a href="druids.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Druids</a>
+            <a href="guias.html" class="block py-2 text-yellow-400 font-bold">Guias</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="text-center mb-12">
+            <img src="https://static.tibia.com/images/library/tomeofknowledge.gif" alt="Tomo do Conhecimento" class="mx-auto h-24 w-24 mb-4">
+            <h2 class="text-4xl font-bold font-title text-yellow-400">Guias & Artigos</h2>
+            <p class="text-lg text-gray-400 mt-2">Aprofunde seu conhecimento e domine a arte da automação.</p>
+        </div>
+
+        <!-- Guides List -->
+        <section class="max-w-4xl mx-auto">
+            <div class="space-y-8">
+                <!-- Guide Card -->
+                <a href="guias/guia-10-hotkeys-knight.html" class="block bg-[#fdf6e3] text-[#3a2d21] p-6 rounded-lg border-8 border-amber-800 hover:shadow-lg transition-shadow duration-300" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+                    <h3 class="text-2xl font-bold font-title text-amber-900">As 10 Hotkeys que todo Knight precisa</h3>
+                    <p class="mt-2 text-base">Do "Exori Gran" automático ao gerenciamento de anéis, este guia cobre os scripts essenciais para qualquer Elite Knight que queira maximizar seu dano e sobrevivência na hunt.</p>
+                    <span class="mt-4 inline-block font-bold text-amber-800 hover:underline">Ler Guia Completo &rarr;</span>
+                </a>
+                <!-- Guide Card -->
+                <a href="#" class="block bg-[#fdf6e3] text-[#3a2d21] p-6 rounded-lg border-8 border-amber-800 hover:shadow-lg transition-shadow duration-300" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+                    <h3 class="text-2xl font-bold font-title text-amber-900">Guia de HUD para Mages: Tenha todas as informações na tela</h3>
+                    <p class="mt-2 text-base">Aprenda a configurar um HUD personalizado para ver contadores de runas, cooldowns de magias e status de amigos, tudo sem precisar abrir as backpacks. Otimize sua gameplay!</p>
+                    <span class="mt-4 inline-block font-bold text-amber-800 hover:underline">Ler Guia Completo &rarr;</span>
+                </a>
+                <!-- Guide Card -->
+                 <a href="#" class="block bg-[#fdf6e3] text-[#3a2d21] p-6 rounded-lg border-8 border-amber-800 hover:shadow-lg transition-shadow duration-300" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+                    <h3 class="text-2xl font-bold font-title text-amber-900">Scripts Anti-Push Avançados: Como nunca mais ser trapado</h3>
+                    <p class="mt-2 text-base">Explore técnicas avançadas de anti-push, combinando diferentes itens e lógicas para se tornar imune a traps de outros jogadores em qualquer situação de PvP ou hunt.</p>
+                    <span class="mt-4 inline-block font-bold text-amber-800 hover:underline">Ler Guia Completo &rarr;</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-gray-400 py-8 mt-16">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Rei das Hotkeys. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

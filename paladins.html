@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotkeys para Paladins - Rei das Hotkeys</title>
+    <meta name="description" content="Aprimore sua caça com hotkeys para Paladins. Scripts para ataque com flechas, magias sagradas, cura e gerenciamento de munição.">
+    <link rel="icon" href="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'title': ['"Cinzel Decorative"', 'cursive'], 'sans': ['"Open Sans"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('https://www.transparenttextures.com/patterns/dark-paths.png');">
+
+    <!-- Header e Navigation -->
+    <header class="py-6 text-center border-b-4 border-amber-800 shadow-lg bg-[#121212]">
+        <a href="index.html" class="group"><div class="flex items-center justify-center gap-4"><img src="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" alt="Logo Rei das Hotkeys" class="h-12 w-12"><h1 class="text-4xl md:text-5xl font-bold font-title text-yellow-400">Rei das Hotkeys</h1></div></a>
+    </header>
+    <nav class="bg-stone-800 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4"><div class="flex justify-center items-center py-3">
+            <div class="hidden md:flex space-x-6 text-lg">
+                <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Início</a>
+                <a href="knights.html" class="text-gray-300 hover:text-yellow-400 transition">Knights</a>
+                <a href="paladins.html" class="text-yellow-400 font-bold">Paladins</a>
+                <a href="sorcerers.html" class="text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+                <a href="druids.html" class="text-gray-300 hover:text-yellow-400 transition">Druids</a>
+                <a href="guias.html" class="text-gray-300 hover:text-yellow-400 transition">Guias</a>
+            </div>
+            <div class="md:hidden"><button id="mobile-menu-button" class="text-white focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button></div>
+        </div></div>
+        <div id="mobile-menu" class="md:hidden hidden px-4 pb-3">
+            <a href="index.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Início</a>
+            <a href="knights.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Knights</a>
+            <a href="paladins.html" class="block py-2 text-yellow-400 font-bold">Paladins</a>
+            <a href="sorcerers.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+            <a href="druids.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Druids</a>
+            <a href="guias.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Guias</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="text-center mb-12">
+            <img src="https://static.tibia.com/images/library/bow.gif" alt="Arco de Paladin" class="mx-auto h-24 w-24 mb-4">
+            <h2 class="text-4xl font-bold font-title text-yellow-400">Hotkeys para Paladins</h2>
+            <p class="text-lg text-gray-400 mt-2">Domine a arte da caça à distância com scripts para precisão e poder.</p>
+        </div>
+
+        <!-- Hotkeys Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Categoria: Ataque -->
+            <div class="bg-stone-900/80 border-2 border-stone-700 p-6 rounded-lg">
+                <h3 class="text-2xl font-title text-yellow-400 mb-4 border-b-2 border-amber-800 pb-2">Ataque</h3>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white">Ataque com Exori San</h4>
+                    <p class="text-sm text-gray-400">Usa 'Exori San' no alvo, ideal para caçar mortos-vivos e demônios.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$mp >= 20] istargeting say 'exori san'</code>
+                    </div>
+                </div>
+                 <div class="space-y-4 mt-6">
+                    <h4 class="font-bold text-white">Ataque com Avalanche</h4>
+                    <p class="text-sm text-gray-400">Usa runa de Avalanche quando 3 ou mais monstros estão agrupados.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$mcount."$m.distance <= 7" >= 3] {useoncreature 3161 self}</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categoria: Defesa -->
+            <div class="bg-stone-900/80 border-2 border-stone-700 p-6 rounded-lg">
+                <h3 class="text-2xl font-title text-yellow-400 mb-4 border-b-2 border-amber-800 pb-2">Defesa</h3>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white">Cura Divina</h4>
+                    <p class="text-sm text-gray-400">Usa 'Exura Gran San' com vida baixa para uma cura potente.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$hppc &lt; 60] say 'exura gran san'</code>
+                    </div>
+                </div>
+                 <div class="space-y-4 mt-6">
+                    <h4 class="font-bold text-white">Spirit Potions</h4>
+                    <p class="text-sm text-gray-400">Usa Great Spirit Potions para recuperar vida e mana simultaneamente.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$hppc &lt; 75 || $mppc &lt; 50] useitemoncreature 236 self</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categoria: Utilidades -->
+            <div class="bg-stone-900/80 border-2 border-stone-700 p-6 rounded-lg">
+                <h3 class="text-2xl font-title text-yellow-400 mb-4 border-b-2 border-amber-800 pb-2">Utilidades</h3>
+                <div class="space-y-4">
+                    <h4 class="font-bold text-white">Recarregar Munição</h4>
+                    <p class="text-sm text-gray-400">Recarrega automaticamente suas flechas ou bolts quando acabam.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 200 refillammo</code>
+                    </div>
+                </div>
+                 <div class="space-y-4 mt-6">
+                    <h4 class="font-bold text-white">Renovar Haste</h4>
+                    <p class="text-sm text-gray-400">Usa 'Utani Gran Hur' para manter a velocidade máxima durante a hunt.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$hasted == 0] say 'Utani Gran Hur'</code>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-gray-400 py-8 mt-16">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Rei das Hotkeys. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* /assets/css/style.css */
+
+/*
+  Este arquivo foi intencionalmente deixado quase vazio.
+  Com a refatoração para Tailwind CSS, a maioria dos estilos
+  são aplicados diretamente como classes de utilitários no HTML.
+
+  Use este arquivo apenas para estilos muito complexos que não
+  podem ser facilmente replicados com Tailwind, como animações
+  customizadas ou pseudo-elementos complexos.
+*/
+
+body {
+    /* As fontes são carregadas no HTML, mas definidas na configuração do Tailwind.
+       O fundo e a cor base também são definidos no HTML com classes do Tailwind. */
+}

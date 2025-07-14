@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Rei das Hotkeys - Scripts e Hotkeys para Tibia</title>
+    <meta name="description" content="O maior portal de hotkeys e scripts para Tibia. Encontre, customize e otimize seu jogo com guias para Knights, Paladins, Sorcerers e Druids.">
+    <meta name="keywords" content="hotkeys tibia, elfbot hotkeys, otclient scripts, scripts para tibia, hotkeys para knight, hotkeys para paladin, hotkeys para sorcerer, hotkeys para druid, scripts pvp tibia">
+    <meta name="author" content="Rei das Hotkeys">
+
+    <link rel="icon" href="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- O style.css agora é opcional e pode conter apenas estilos base ou complexos -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <script>
+        // Configuração do Tailwind para usar as fontes customizadas
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'title': ['"Cinzel Decorative"', 'cursive'],
+                        'sans': ['"Open Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('https://www.transparenttextures.com/patterns/dark-paths.png');">
+
+    <!-- Header -->
+    <header class="py-6 text-center border-b-4 border-amber-800 shadow-lg bg-[#121212]">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-center gap-4">
+                <img src="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" alt="Logo Rei das Hotkeys" class="h-12 w-12">
+                <h1 class="text-4xl md:text-5xl font-bold font-title text-yellow-400">Rei das Hotkeys</h1>
+            </div>
+            <p class="text-gray-400 mt-2 text-lg">Otimize seu jogo, uma hotkey de cada vez.</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-stone-800 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center items-center py-3">
+                <div class="hidden md:flex space-x-6 text-lg">
+                    <a href="index.html" class="text-yellow-400 font-bold">Início</a>
+                    <a href="knights.html" class="text-gray-300 hover:text-yellow-400 transition">Knights</a>
+                    <a href="paladins.html" class="text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+                    <a href="sorcerers.html" class="text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+                    <a href="druids.html" class="text-gray-300 hover:text-yellow-400 transition">Druids</a>
+                    <a href="guias.html" class="text-gray-300 hover:text-yellow-400 transition">Guias</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden px-4 pb-3">
+             <a href="index.html" class="block py-2 text-yellow-400 font-bold">Início</a>
+             <a href="knights.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Knights</a>
+             <a href="paladins.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+             <a href="sorcerers.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+             <a href="druids.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Druids</a>
+             <a href="guias.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Guias</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Hero Section -->
+        <section id="inicio" class="text-center my-12 p-8 rounded-lg" style="background: url('https://i.imgur.com/6Xy1t3L.jpeg') no-repeat center center; background-size: cover;">
+            <div class="bg-black bg-opacity-60 p-8 rounded-lg">
+                <h2 class="text-4xl font-bold font-title text-white mb-4">Encontre a Hotkey Perfeita</h2>
+                <p class="text-xl text-gray-300 mb-6">Digite o que você precisa: "cura", "ataque", "anti-push"...</p>
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input type="search" placeholder="Ex: 'exura gran', 'sd target', 'sio friend'..." class="w-full p-4 rounded-full bg-gray-800 text-white border-2 border-gray-600 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
+                        <button class="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-amber-600 rounded-full hover:bg-amber-700 transition">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vocations Section -->
+        <section id="vocations" class="my-16">
+            <h2 class="text-3xl font-bold font-title text-center text-yellow-400 mb-8">Hotkeys por Vocação</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 text-center rounded-lg">
+                    <img src="https://static.tibia.com/images/library/serpentsword.gif" alt="Espada de Knight" class="mx-auto h-16 w-16 mb-4">
+                    <h3 class="text-2xl font-bold font-title text-yellow-400 mb-2">Knights</h3>
+                    <p class="text-gray-400 mb-4">Scripts de ataque, defesa e combos para os mestres do combate corpo-a-corpo.</p>
+                    <a href="knights.html" class="inline-block bg-yellow-700 border-b-4 border-yellow-900 transition-all duration-200 ease-in-out hover:bg-yellow-600 hover:-translate-y-0.5 hover:border-b-[6px] active:translate-y-0 active:border-b-4 text-white font-bold py-2 px-4 rounded-lg">Ver Hotkeys</a>
+                </div>
+                <!-- Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 text-center rounded-lg">
+                    <img src="https://static.tibia.com/images/library/bow.gif" alt="Arco de Paladin" class="mx-auto h-16 w-16 mb-4">
+                    <h3 class="text-2xl font-bold font-title text-yellow-400 mb-2">Paladins</h3>
+                    <p class="text-gray-400 mb-4">Otimize sua mira, renove munição e use magias sagradas com precisão.</p>
+                    <a href="paladins.html" class="inline-block bg-yellow-700 border-b-4 border-yellow-900 transition-all duration-200 ease-in-out hover:bg-yellow-600 hover:-translate-y-0.5 hover:border-b-[6px] active:translate-y-0 active:border-b-4 text-white font-bold py-2 px-4 rounded-lg">Ver Hotkeys</a>
+                </div>
+                <!-- Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 text-center rounded-lg">
+                    <img src="https://static.tibia.com/images/library/wandofvortex.gif" alt="Wand de Sorcerer" class="mx-auto h-16 w-16 mb-4">
+                    <h3 class="text-2xl font-bold font-title text-yellow-400 mb-2">Sorcerers</h3>
+                    <p class="text-gray-400 mb-4">Libere o poder elemental com combos, runas e magias de área devastadoras.</p>
+                    <a href="sorcerers.html" class="inline-block bg-yellow-700 border-b-4 border-yellow-900 transition-all duration-200 ease-in-out hover:bg-yellow-600 hover:-translate-y-0.5 hover:border-b-[6px] active:translate-y-0 active:border-b-4 text-white font-bold py-2 px-4 rounded-lg">Ver Hotkeys</a>
+                </div>
+                <!-- Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 text-center rounded-lg">
+                     <img src="https://static.tibia.com/images/library/snakebiterod.gif" alt="Rod de Druid" class="mx-auto h-16 w-16 mb-4">
+                    <h3 class="text-2xl font-bold font-title text-yellow-400 mb-2">Druids</h3>
+                    <p class="text-gray-400 mb-4">Scripts de cura em área, suporte para a equipe e controle da natureza.</p>
+                    <a href="druids.html" class="inline-block bg-yellow-700 border-b-4 border-yellow-900 transition-all duration-200 ease-in-out hover:bg-yellow-600 hover:-translate-y-0.5 hover:border-b-[6px] active:translate-y-0 active:border-b-4 text-white font-bold py-2 px-4 rounded-lg">Ver Hotkeys</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Hotkeys -->
+        <section id="featured" class="my-16">
+            <h2 class="text-3xl font-bold font-title text-center text-yellow-400 mb-8">Hotkeys em Destaque</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hotkey Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 rounded-lg flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <img src="https://static.tibia.com/images/library/goldcoin.gif" alt="Moeda de Ouro" class="h-10 w-10 mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Script Anti-Push</h3>
+                            <div class="flex gap-2 mt-1">
+                                <span class="px-2 py-1 rounded-full text-xs font-bold uppercase bg-gray-600 text-white">Todos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 flex-grow">Joga itens no chão para evitar ser empurrado por outros jogadores. Essencial para sobrevivência em áreas de risco.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 listas "Anti-Push" | if [$itemcount.3031 >= 2] {dropitemsxyzamount $posx $posy $posz 3031 2}</code>
+                    </div>
+                </div>
+                <!-- Hotkey Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 rounded-lg flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <img src="https://static.tibia.com/images/library/uh.gif" alt="Runa de UH" class="h-10 w-10 mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Cura de Amigo (Sio)</h3>
+                             <div class="flex gap-2 mt-1">
+                                <span class="px-2 py-1 rounded-full text-xs font-bold uppercase bg-green-700 text-white">Druid</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 flex-grow">Usa "Exura Sio" automaticamente em qualquer amigo da sua party com a vida abaixo de 60%.</p>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 200 sio 60 friend</code>
+                    </div>
+                </div>
+                <!-- Hotkey Card -->
+                <div class="bg-stone-900/80 border-2 border-stone-700 transition duration-300 ease-in-out hover:-translate-y-1.5 hover:shadow-2xl hover:border-yellow-400 p-6 rounded-lg flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <img src="https://static.tibia.com/images/library/energyring.gif" alt="Anel de Energia" class="h-10 w-10 mr-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Anel de Emergência</h3>
+                            <div class="flex gap-2 mt-1">
+                                <span class="px-2 py-1 rounded-full text-xs font-bold uppercase bg-red-600 text-white">Knight</span>
+                                <span class="px-2 py-1 rounded-full text-xs font-bold uppercase bg-teal-600 text-white">Paladin</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 flex-grow">Equipa um Energy Ring quando sua vida está crítica e o retira quando o perigo passa, economizando cargas.</p>
+                     <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                        <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                        <code>auto 100 if [$hppc &lt; 40] {equipring 3051} | if [$hppc &gt; 80] {unequip 'ring' 'empty'}</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guides Section -->
+        <section id="guides" class="my-16">
+            <h2 class="text-3xl font-bold font-title text-center text-yellow-400 mb-8">Últimos Guias e Artigos</h2>
+            <div class="space-y-8">
+                <div class="bg-[#fdf6e3] text-[#3a2d21] p-6 rounded-lg border-8 border-amber-800" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+                    <h3 class="text-2xl font-bold font-title text-amber-900">As 10 Hotkeys que todo Knight precisa</h3>
+                    <p class="mt-2 mb-4">Do "Exori Gran" automático ao gerenciamento de anéis, este guia cobre os scripts essenciais para qualquer Elite Knight que queira maximizar seu dano e sobrevivência na hunt.</p>
+                    <a href="guias/guia-10-hotkeys-knight.html" class="font-bold text-amber-800 hover:underline">Ler Guia Completo &rarr;</a>
+                </div>
+                <div class="bg-[#fdf6e3] text-[#3a2d21] p-6 rounded-lg border-8 border-amber-800" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+                    <h3 class="text-2xl font-bold font-title text-amber-900">Guia de HUD para Mages: Tenha todas as informações na tela</h3>
+                    <p class="mt-2 mb-4">Aprenda a configurar um HUD personalizado para ver contadores de runas, cooldowns de magias e status de amigos, tudo sem precisar abrir as backpacks. Otimize sua gameplay!</p>
+                    <a href="#" class="font-bold text-amber-800 hover:underline">Ler Guia Completo &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-gray-400 py-8 mt-16">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Rei das Hotkeys. Todos os direitos reservados.</p>
+            <p class="text-sm mt-2">Tibia é uma marca registrada da CipSoft GmbH. Este site não é afiliado à CipSoft.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="#" class="hover:text-yellow-400">Discord</a>
+                <a href="#" class="hover:text-yellow-400">YouTube</a>
+                <a href="#" class="hover:text-yellow-400">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
