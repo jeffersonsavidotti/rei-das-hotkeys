@@ -43,14 +43,21 @@
             }
         }
     </script>
+    <link rel="manifest" href="../manifest.json">
+    <link rel="canonical" href="https://seudominio.com/guias/guia-10-hotkeys-knight.html">
+    <meta property="og:title" content="Guia: As 10 Hotkeys Essenciais para Knights - Rei das Hotkeys">
+    <meta property="og:description" content="Guia completo com as 10 hotkeys que todo Elite Knight precisa para caçar eficientemente, sobreviver em situações de perigo e dominar o combate.">
+    <meta property="og:image" content="../assets/images/knight_icon.gif">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://seudominio.com/guias/guia-10-hotkeys-knight.html">
 </head>
-<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('https://www.transparenttextures.com/patterns/dark-paths.png');">
+<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('../assets/images/background.png');">
 
     <!-- Header -->
     <header class="py-6 text-center border-b-4 border-amber-800 shadow-lg bg-[#121212]">
         <a href="../index.html" class="group">
             <div class="flex items-center justify-center gap-4">
-                <img src="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" alt="Logo Rei das Hotkeys" class="h-12 w-12">
+                <img src="../assets/images/logo.gif" alt="Logo Rei das Hotkeys" class="h-12 w-12">
                 <h1 class="text-4xl md:text-5xl font-bold font-title text-yellow-400">Rei das Hotkeys</h1>
             </div>
         </a>
@@ -58,7 +65,7 @@
 
     <!-- Main Content -->
     <main class="container mx-auto p-4 md:p-8">
-        <article class="max-w-4xl mx-auto bg-[#fdf6e3] text-[#3a2d21] p-6 md:p-10 rounded-lg border-8 border-amber-800" style="background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');">
+        <article class="max-w-4xl mx-auto bg-[#fdf6e3] text-[#3a2d21] p-6 md:p-10 rounded-lg border-8 border-amber-800" style="background-image: url('../assets/images/scroll.gif');">
             <!-- Article Header -->
             <header class="text-center mb-8">
                 <a href="../knights.html" class="text-amber-800 hover:underline font-bold">&larr; Voltar para Hotkeys de Knight</a>
@@ -70,25 +77,91 @@
             <div class="prose max-w-none prose-p:leading-relaxed prose-p:mb-5 prose-h2:font-title prose-h2:text-2xl prose-h2:text-amber-900 prose-h2:border-b-2 prose-h2:border-yellow-600 prose-h2:pb-2 prose-h2:mt-8 prose-h2:mb-4">
                 <p>Seja você um Elite Knight experiente ou um guerreiro começando sua jornada, a eficiência é a chave para o sucesso. Hotkeys bem configuradas podem ser a diferença entre uma hunt lucrativa e uma morte frustrante. Neste guia, compilamos 10 scripts essenciais que todo Knight deveria ter.</p>
 
-                <h2>1. Cura Inteligente (HP & Mana)</h2>
-                <p>Esta é a base da sua sobrevivência. O script usa sua magia de cura principal (`exura ico`) e, em emergências, uma poção de vida. Ao mesmo tempo, ele gerencia sua mana para que você nunca pare de atacar.</p>
-                <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
-                    <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
-                    <code>auto 100 if [$hppc &lt; 85] say 'exura ico' | if [$mppc &lt; 40] useitemoncreature 268 self</code>
-                </div>
-                <p class="mt-2 text-sm"><strong>Customização:</strong> Altere `85` para o percentual de vida para usar `exura ico` e `40` para o percentual de mana para usar a poção.</p>
+                <!-- NOVO: Lista das 10 Hotkeys Essenciais -->
+                <ol class="list-decimal pl-6 space-y-8">
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Cura Inteligente (HP & Mana)</h2>
+                        <p>Usa <code>exura ico</code> para curar e poção de mana quando necessário.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 100 if [$hppc &lt; 85] say 'exura ico' | if [$mppc &lt; 40] useitemoncreature 268 self</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Rotação de Ataque em Área</h2>
+                        <p>Alterna entre <code>Exori Gran</code>, <code>Exori Mas</code> e <code>Exori</code> para limpar mobs.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 200 if [$monstersaround.1 &gt;= 3] {say 'Exori Gran' | wait 2000 | say 'Exori Mas' | wait 2000 | say 'Exori'}</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Renovar Buff de Ataque (Utito Tempo)</h2>
+                        <p>Renova <code>utito tempo</code> automaticamente para manter o buff ativo.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 100 if [$strengthtime &lt;= 1500] say 'Utito Tempo'</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Anti-Push (Dropando Itens)</h2>
+                        <p>Evita ser empurrado dropando gold/platinum/frascos ao redor.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 100 listas "Anti push Mundo Elfbot" | if [$itemcount.3031 &gt;= 2] {dropitemsxyzamount $posx $posy $posz 3031 2 | wait 300} | if [$itemcount.3492 &gt;= 2] {dropitemsxyzamount $posx $posy $posz 3492 2 | wait 300} | if [$itemcount.283 &gt;= 1] {dropitems 283 | wait 300} | if [$itemcount.284 &gt;= 1] {dropitems 284 | wait 300} | if [$itemcount.285 &gt;= 1] {dropitems 285 | wait 300}</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Equipar SSA Rápido</h2>
+                        <p>Equipa <code>Stone Skin Amulet</code> rapidamente ao tomar dano ou em emergência.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 200 fastequipammy 3081</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Renovar Mana Shield</h2>
+                        <p>Usa <code>utamo vita</code> sempre que o escudo de mana acabar.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 100 if [$manashielded == 0] say 'Utamo Vita'</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Ataque Reserva (Exori Frigo se SD acabar)</h2>
+                        <p>Usa <code>exori frigo</code> automaticamente se SD acabar.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 200 if [$itemcount.'sudden death rune' &lt;= 2 &amp;&amp; $target.isshootable] {say 'exori frigo'}</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Haste Inteligente</h2>
+                        <p>Usa <code>utani gran hur</code> sempre que o buff acabar e não estiver atacando.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 1000 isnotattacking stronghaste</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Destravar Char Travado</h2>
+                        <p>Move o personagem automaticamente se ficar travado por 30 segundos.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>auto 200 if [$standtime &gt;= 30*1000] {movee | moven | moves | movew}</code>
+                        </div>
+                    </li>
+                    <li>
+                        <h2 class="text-2xl font-title text-amber-900">Pausar Targeting e Cavebot</h2>
+                        <p>Pausa e retoma targeting/cavebot com statusmessage.</p>
+                        <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
+                            <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
+                            <code>if [$targetingon || $caveboton] {statusmessage 'ElfBot NG - CaveBot Paused' | stopattack | settargeting off | setcavebot off | wait 400 | end} | if [$targetingon == 0 || $caveboton == 0] {statusmessage 'ElfBot NG - CaveBot Resumed' | settargeting on | setcavebot on | wait 400}</code>
+                        </div>
+                    </li>
+                </ol>
 
-                <h2>2. Rotação de Ataque em Área</h2>
-                <p>Para limpar grupos de monstros rapidamente, uma rotação automática de magias em área é fundamental. Este script alterna entre `Exori Gran`, `Exori Mas` e `Exori`.</p>
-                <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 font-mono whitespace-pre-wrap break-words relative text-gray-300 mt-4">
-                    <button class="absolute top-2.5 right-2.5 bg-gray-700 text-white border-none px-2.5 py-1.5 rounded-md cursor-pointer transition hover:bg-gray-600" onclick="copyCode(this)">Copiar</button>
-                    <code>auto 200 if [$monstersaround.1 >= 3] {say 'Exori Gran' | wait 2000 | say 'Exori Mas' | wait 2000 | say 'Exori'}</code>
-                </div>
-                <p class="mt-2 text-sm"><strong>Customização:</strong> Ajuste o número de monstros (`>= 3`) para ativar a rotação.</p>
-                
-                <p class="mt-8"><em>... (Continue com as outras 8 hotkeys essenciais, como Anel de Emergência, Utito Tempo, Anti-Push, etc.)</em></p>
-
-                <h2>Conclusão</h2>
+                <h2 class="mt-12 text-2xl font-title text-amber-900">Conclusão</h2>
                 <p>Com estas 10 hotkeys, sua gameplay como Knight será muito mais fluida e eficiente. Lembre-se de ajustar os valores para se adequarem ao seu estilo de jogo e aos locais de caça. Boa sorte, guerreiro!</p>
             </div>
         </article>

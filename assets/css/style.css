@@ -11,6 +11,58 @@
 */
 
 body {
-    /* As fontes são carregadas no HTML, mas definidas na configuração do Tailwind.
-       O fundo e a cor base também são definidos no HTML com classes do Tailwind. */
+    background: linear-gradient(120deg, #181c22 0%, #23272f 100%);
+    background-size: 400% 400%;
+    animation: gradientMove 20s ease-in-out infinite;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+    background-image:
+        radial-gradient(circle at 20% 30%, #3b82f6 1.5px, transparent 1.5px),
+        radial-gradient(circle at 70% 60%, #fff 1.2px, transparent 1.2px),
+        radial-gradient(circle at 40% 80%, #60a5fa 1.2px, transparent 1.2px),
+        radial-gradient(circle at 80% 20%, #64748b 1.5px, transparent 1.5px),
+        radial-gradient(circle at 60% 10%, #fff 1.2px, transparent 1.2px),
+        radial-gradient(circle at 90% 90%, #3b82f6 1.5px, transparent 1.5px);
+    background-size: 100vw 100vh;
+}
+
+/* Alinhar código das hotkeys à esquerda */
+.code-block code,
+.bg-gray-800 code {
+    text-align: left !important;
+    display: block;
+    width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Garantir que o botão de copiar não afete o alinhamento do código */
+.code-block {
+    position: relative;
+}
+.bg-gray-800 {
+    position: relative;
+}
+
+.decorative-border {
+    background: url('assets/images/border.png') repeat-x bottom left;
+    height: 16px;
+    width: 100%;
+    display: block;
 }

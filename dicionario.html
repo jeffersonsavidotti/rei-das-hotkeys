@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dicionário de Hotkeys - Rei das Hotkeys</title>
+    <meta name="description" content="O dicionário completo de hotkeys para Tibia. Pesquise e filtre scripts por categoria, vocação ou função para encontrar exatamente o que você precisa.">
+    <link rel="icon" href="https://api.iconify.design/game-icons/crown-key.svg?color=%23ffd700" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'title': ['"Cinzel Decorative"', 'cursive'], 'sans': ['"Open Sans"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="manifest" href="manifest.json">
+    <link rel="canonical" href="https://seudominio.com/dicionario.html">
+    <meta property="og:title" content="Dicionário de Hotkeys - Rei das Hotkeys">
+    <meta property="og:description" content="O dicionário completo de hotkeys para Tibia. Pesquise e filtre scripts por categoria, vocação ou função para encontrar exatamente o que você precisa.">
+    <meta property="og:image" content="assets/images/tome_icon.gif">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seudominio.com/dicionario.html">
+</head>
+<body class="bg-[#1a1a1a] text-gray-200 antialiased" style="background-image: url('assets/images/background.png');">
+
+    <!-- Header -->
+    <header class="py-6 text-center border-b-4 border-amber-800 shadow-lg bg-[#121212]">
+        <a href="index.html" class="group"><div class="flex items-center justify-center gap-4"><img src="assets/images/logo.gif" alt="Logo Rei das Hotkeys" class="h-12 w-12"><h1 class="text-4xl md:text-5xl font-bold font-title text-yellow-400">Rei das Hotkeys</h1></div></a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-stone-800 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4"><div class="flex justify-center items-center py-3">
+            <div class="hidden md:flex space-x-6 text-lg">
+                <a href="index.html" class="text-gray-300 hover:text-yellow-400 transition">Início</a>
+                <a href="knights.html" class="text-gray-300 hover:text-yellow-400 transition">Knights</a>
+                <a href="paladins.html" class="text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+                <a href="sorcerers.html" class="text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+                <a href="druids.html" class="text-gray-300 hover:text-yellow-400 transition">Druids</a>
+                <a href="guias.html" class="text-gray-300 hover:text-yellow-400 transition">Guias</a>
+                <a href="dicionario.html" class="text-yellow-400 font-bold">Dicionário</a>
+            </div>
+            <div class="md:hidden"><button id="mobile-menu-button" class="text-white focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button></div>
+        </div></div>
+        <div id="mobile-menu" class="md:hidden hidden px-4 pb-3">
+            <a href="index.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Início</a>
+            <a href="knights.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Knights</a>
+            <a href="paladins.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Paladins</a>
+            <a href="sorcerers.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Sorcerers</a>
+            <a href="druids.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Druids</a>
+            <a href="guias.html" class="block py-2 text-gray-300 hover:text-yellow-400 transition">Guias</a>
+            <a href="dicionario.html" class="block py-2 text-yellow-400 font-bold">Dicionário</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 md:p-8">
+        <div class="text-center mb-12">
+            <img src="assets/images/tome_icon.gif" alt="Tomo do Conhecimento" class="mx-auto h-16 w-16 mb-4">
+            <h2 class="text-4xl font-bold font-title text-yellow-400">Dicionário de Hotkeys</h2>
+            <p class="text-lg text-gray-400 mt-2">Pesquise, filtre e encontre qualquer script que precisar.</p>
+        </div>
+
+        <!-- Filters -->
+        <section id="filters" class="mb-12 p-6 bg-stone-900/80 border-2 border-stone-700 rounded-lg">
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="w-full md:w-1/3">
+                    <input type="search" id="search-input" placeholder="Buscar por nome ou função..." class="w-full p-3 rounded-lg bg-gray-800 text-white border-2 border-gray-600 focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div id="category-filters" class="flex flex-wrap gap-2 justify-center">
+                        <button class="filter-btn active" data-category="all">Todas</button>
+                        <button class="filter-btn" data-category="ataque">⚔️ Ataque</button>
+                        <button class="filter-btn" data-category="defesa">❤️ Defesa</button>
+                        <button class="filter-btn" data-category="suporte">✨ Suporte</button>
+                        <button class="filter-btn" data-category="utilidades">⚙️ Utilidades</button>
+                        <button class="filter-btn" data-category="movimento">🏃‍♂️ Movimento</button>
+                        <button class="filter-btn" data-category="alertas">🔔 Alertas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hotkey List -->
+        <section id="hotkey-list" class="space-y-10">
+
+            <!-- Category: Ataque -->
+            <div class="hotkey-category" data-category="ataque">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">⚔️ Ataque e Gerenciamento de Alvos</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque Básico com SD</h4><p class="text-sm text-gray-400 mt-1">Ataca o alvo atual com SD.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 attack target | sd target</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque com Runa no Alvo (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa qualquer runa no alvo (ex: SD, HMM, etc).</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 useoncreature IDruna target</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque com Magia Elemental (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa magia (exori vis) se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori vis'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque Reserva (Sem SD/Pot) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa exori frigo se SDs acabarem.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$itemcount.'sudden death rune' <= 2 && $target.isshootable] {say 'exori frigo'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque em Área (Exori Gran) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Gran com 3+ monstros ao redor.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$monstersaround.1 >= 3] { istargeting say 'Exori Gran' }</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque em Área (UE) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa UE se não houver players próximos.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$monstersaround.3 >= 3 && $playersaround.10 == 0] {say 'Exevo Gran Mas Frigo'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Ataque Condicional (Sem Players)</h4><p class="text-sm text-gray-400 mt-1">Exori Gran se não houver players, Exori Hur se houver.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$playersaround.10 == 0] { istargeting say 'Exori Gran' } | if [$playersaround.10 >= 1] { istargeting say 'Exori Hur'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Travar Mira no Alvo</h4><p class="text-sm text-gray-400 mt-1">Mantém o ataque no alvo enquanto estiver na tela.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1 dontlist | if [$target.isonscreen == 1 && $attacked.name == 0] {attack target}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Revidar Ataque de PK (Editável)</h4><p class="text-sm text-gray-400 mt-1">Ataca PKs que te atacarem, exceto da safelist.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 ifplayerattacking {if [$fileisline.'safelistpk.txt'.'$pk.name' == 0] attack $pk.id}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Mudar de Arma ao Ver PK (Editável)</h4><p class="text-sm text-gray-400 mt-1">Equipa arma específica ao ver PK na tela.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$pk && $pk.isonscreen] {equiprhand IDDAARMA | attack $pk.id}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Tacar Magic Wall na Frente do Alvo</h4><p class="text-sm text-gray-400 mt-1">Joga MW na frente do target.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 magwall target</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Empurrar Player (Push) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Move item para empurrar o player alvo.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 moveitemonground $target.posx $target.posy $target.posz $target.posx [$target.posy-1] $target.posz</code></div></div></div>
+                </div>
+            </div>
+
+            <!-- Hotkeys Avançadas: Ataque -->
+            <div class="hotkey-category" data-category="ataque">
+                <!-- Exori Frigo quando acabar SD ou Pot -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Exori Frigo quando acabar SD (CiroScript)</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Frigo se SD acabar, com controle de red skull.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 listas 'SD-Exori Frigo CiroScript' | if [$itemcount.'sudden death rune' <= 2 && $target.isshootable && $ciroscriptred != 1] {say exori frigo | wait 1000} | if [$self.skull == 3] {set $ciroscriptred 1}</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Exori Frigo quando acabar GMP (CiroScript)</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Frigo se GMP acabar, com controle de red skull.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 listas 'SD-Exori Frigo CiroScript' | if [$itemcount.'great mana potion' <= 2 && $target.isshootable && $ciroscriptred != 1] {say exori frigo | wait 1000} | if [$self.skull == 3] {set $ciroscriptred 1}</code></div></div></div>
+                <!-- Magias elementais por nome -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Atacar com Exori Flam no Target</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Flam se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori flam'</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Atacar com Exori San no Target</h4><p class="text-sm text-gray-400 mt-1">Usa Exori San se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori san'</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Atacar com Exori Mort no Target</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Mort se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori mort'</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Atacar com Exori Frigo no Target</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Frigo se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori frigo'</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Atacar com Exori Tera no Target</h4><p class="text-sm text-gray-400 mt-1">Usa Exori Tera se tiver mana suficiente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$mp >= 20] istargeting say 'exori tera'</code></div></div></div>
+                <!-- Combo UE -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Combo UE (Mensagem do Líder)</h4><p class="text-sm text-gray-400 mt-1">Solta UE sincronizado por mensagem do líder.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 listas 'UE Combo' | clear $useue | set $messageleader 'Nome Lider' | set $leadermessage 'uecombo' | set $mpue 1200 | set $uespell 'exevo gran mas frigo' | foreach 'newmessages' $ue if [$ue.sender == '$messageleader' && $ue.content == '$leadermessage' && $ue.channel == 'Default'] set $useue 1 | if [$useue && $mp >= $mpue] {say '$uespell' | wait 900}</code></div></div></div>
+            </div>
+
+            <!-- Category: Defesa -->
+            <div class="hotkey-category" data-category="defesa">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">❤️ Defesa e Sobrevivência</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Renovar Mana Shield</h4><p class="text-sm text-gray-400 mt-1">Usa 'Utamo Vita' sempre que o escudo de mana acabar.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$manashielded == 0] say 'Utamo Vita'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Cura Simples (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa 'Exura San' quando a vida estiver abaixo de 70%.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$hppc <= 70] {say 'Exura San'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Cura Avançada (HP/Mana) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Cura avançada baseada em HP e mana.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$hp <= 750 && $mp >= 210] say 'Exura San' | if [$hp <= 600] {gsmana self}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Curar Paralisia</h4><p class="text-sm text-gray-400 mt-1">Remove paralisia com 'exura'.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 healparalysis 'exura'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Equipar Anel de Emergência (Editável)</h4><p class="text-sm text-gray-400 mt-1">Equipa anel de emergência com HP baixo.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$hppc < 50] {equipring 3051} | if [$hppc > 80] {unequip 'ring' 'empty'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Equipar SSA Rápido</h4><p class="text-sm text-gray-400 mt-1">Equipa SSA rapidamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 fastequipammy 3081</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Equipar SSA se Tomar Muito Dano</h4><p class="text-sm text-gray-400 mt-1">Equipa SSA se tomar 5+ hits seguidos.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$self.shotcount >= 5] fastequipammy 3081</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-Push (Dropando Itens) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Joga itens no chão para evitar push.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$itemcount.3031 >= 2] {dropitemsxyzamount $posx $posy $posz 3031 2}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-RED (Deslogar ao Fragar)</h4><p class="text-sm text-gray-400 mt-1">Desloga ao fragar se não estiver em battle.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 foreach 'newmessages' $msg if [$msg.content ? 'Warning! The murder of'] {setfollowwaypoints off | if [$battlesign == 0] logout}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Parar Tudo ao Pegar Red Skull</h4><p class="text-sm text-gray-400 mt-1">Desliga tudo e desloga ao pegar red skull.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$self.skull == 3] {settargeting off | setcavebot off | if [$battlesign == 0] logout}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Destravar Char Travado</h4><p class="text-sm text-gray-400 mt-1">Move o char se ficar travado por 30s.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$standtime >= 30*1000] {movee | moven | moves | movew}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Repor Soft Boots</h4><p class="text-sm text-gray-400 mt-1">Equipa soft boots se não estiver usando.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$bootsslot.id != 6529 && $winitemcount.6529 >= 1] {equipboots 6529}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Trocar Bota por Mana (Editável)</h4><p class="text-sm text-gray-400 mt-1">Troca bota por soft boots se mana estiver baixa.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$mppc <= 50] equipboots 6529 | if [$mppc >= 95] equipboots 3079</code></div></div></div>
+                </div>
+            </div>
+
+            <!-- Hotkeys Avançadas: Defesa -->
+            <div class="hotkey-category" data-category="defesa">
+                <!-- Anti-RED avançado -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-RED (20 Frags)</h4><p class="text-sm text-gray-400 mt-1">Desloga ao atingir 20 frags (AntiRed20Frags).</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 listas 'AntiRed20Frags' | foreach 'newmessages' $frag if [ $frag.content ? 'the murder of'] {set $fragcount [$fragcount+1] | if [$fragcount >= 20] {setfollowwaypoints off | xlog}}}</code></div></div></div>
+                <!-- Anti-push Magebot -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-Push Magebot</h4><p class="text-sm text-gray-400 mt-1">Dropa gold, platinum, frascos, etc. para anti-push.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 listas "Anti push Mundo Elfbot" | if [$itemcount.3031 >= 2] {dropitemsxyzamount $posx $posy $posz 3031 2 | wait 300} | if [$itemcount.3492 >= 2] {dropitemsxyzamount $posx $posy $posz 3492 2 | wait 300} | if [$itemcount.283 >= 1] {dropitems 283 | wait 300} | if [$itemcount.284 >= 1] {dropitems 284 | wait 300} | if [$itemcount.285 >= 1] {dropitems 285 | wait 300}</code></div></div></div>
+                <!-- Anti-push Platinum + Gold + Potion -->
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-Push Platinum + Gold + Potion</h4><p class="text-sm text-gray-400 mt-1">Dropa platinum, gold e potions para anti-push.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 listas "Anti push Mundo Elfbot" | if [$itemcount.3031 >= 2] {dropitemsxyzamount $posx $posy $posz 3031 2 | wait 300} | if [$itemcount.3035 >= 1] {dropitemsxyzamount $posx $posy $posz 3035 1 | wait 300} | if [$itemcount.283 >= 1] {dropitems 283 | wait 300} | if [$itemcount.284 >= 1] {dropitems 284 | wait 300} | if [$itemcount.3031 >= 1] {dropitemsxyzamount $posx $posy $posz 3031 1 | wait 300}</code></div></div></div>
+            </div>
+
+            <!-- Category: Suporte -->
+            <div class="hotkey-category" data-category="suporte">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">✨ Suporte e Jogo em Equipe</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Curar Amigo com "Exura Sio" (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa Exura Sio em amigo com vida baixa.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 sio 60 friend</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Curar Amigo com Runa de UH (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa UH em amigo com vida baixa.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 uhpc 50 friend</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Combo de UE Sincronizado (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa UE sincronizado com mensagem do líder.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 foreach 'newmessages' $ue if [$ue.sender == 'NOME DO LIDER' && $ue.content == 'uecombo'] {say 'exevo gran mas frigo'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Potar Amigo (Editável)</h4><p class="text-sm text-gray-400 mt-1">Potar amigo automaticamente via mensagem.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 foreach 'newmessages' $ptf if [$curmsg.content == 'p' && $isfriend.$curmsg.sender] {set $potara $creature.'$curmsg.sender' | gmana $potara.name}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Dar Follow em Amigo (Editável)</h4><p class="text-sm text-gray-400 mt-1">Segue amigo automaticamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 isnottargeting {if [$followed.name != 'NOME DO AMIGO'] follow 'NOME DO AMIGO'}</code></div></div></div>
+                </div>
+            </div>
+
+            <!-- Hotkeys Avançadas: Suporte -->
+            <div class="hotkey-category" data-category="suporte">
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Curar Amigo com UH (80% HP)</h4><p class="text-sm text-gray-400 mt-1">Usa UH em amigo da friend list com 80% de HP.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 safe uhpc 80 friend</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Dar Follow em Amigo e Atacar Bichos</h4><p class="text-sm text-gray-400 mt-1">Segue amigo e ataca monstros ao mesmo tempo.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 isnottargeting {if [$followed.name != 'yourfriendname'] follow 'yourfriendname'}</code></div></div></div>
+            </div>
+
+            <!-- Category: Utilidades -->
+            <div class="hotkey-category" data-category="utilidades">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">⚙️ Automação e Utilidades Gerais</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-Idle (Não ser Desconectado)</h4><p class="text-sm text-gray-400 mt-1">Evita ser desconectado por inatividade.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 60000 turnn | wait 100 | turne</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Comer Comida</h4><p class="text-sm text-gray-400 mt-1">Come comida automaticamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 60000 eatfood</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Reconectar Automaticamente</h4><p class="text-sm text-gray-400 mt-1">Reconecta ao jogo se cair.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 5000 ifnot $connected {reconnect | wait 5000}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Largar Frascos Vazios</h4><p class="text-sm text-gray-400 mt-1">Joga frascos vazios fora.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 dropitems 284 285</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Juntar/Trocar Ouro (Editável)</h4><p class="text-sm text-gray-400 mt-1">Troca pilhas de ouro automaticamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1500 if [$itemcount.3031 > 100] { openitem 3031 2 'NOME DA BP'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Recarregar Munição</h4><p class="text-sm text-gray-400 mt-1">Recarrega munição automaticamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 refillammo</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Treinar Magic Level (Editável)</h4><p class="text-sm text-gray-400 mt-1">Treina magic level com mana alta.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 if [$mppc > 95] {say 'utana vid'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Falar no Trade Automaticamente (Editável)</h4><p class="text-sm text-gray-400 mt-1">Envia mensagem no trade periodicamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 120000 sayin 'Trade' 'SUA MENSAGEM'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Auto Amulet of Loss (AOL)</h4><p class="text-sm text-gray-400 mt-1">Garante que sempre esteja com AOL equipado.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1000 if [$amuletslot.id == 0] {say !aol}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Tirar Print ao Upar de Nível</h4><p class="text-sm text-gray-400 mt-1">Tira print ao upar de nível.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 500 if [$lastlvl +1 == $level] {savescreen | set $lastlvl $level}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Mudar Outfit de Inimigos por Vocação</h4><p class="text-sm text-gray-400 mt-1">Muda outfit de inimigos por vocação.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 foreach 'screenplayers' $x { if [$x.isenemy && $x.isdruid] {setoutfit $x.name 'Male Druid'}}</code></div></div></div>
+                </div>
+            </div>
+
+            <!-- Hotkeys Avançadas: Utilidades -->
+            <div class="hotkey-category" data-category="utilidades">
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Anti-Idle (Anti-AFK Mundo Elfbot)</h4><p class="text-sm text-gray-400 mt-1">Evita AFK com movimentos e turnos variados.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 listas 'Anti-Idle Mundo Elfbot' | if [$self.dir == 0] {set $dir 0 | set $firdir 'turnn' | set $secdir 'turns'} | if [$self.dir == 1] {set $dir 1 | set $firdir 'turne' | set $secdir 'turnw'} | if [$self.dir == 2] {set $dir 2 | set $firdir 'turns' | set $secdir 'turnn'} | if [$self.dir == 3] {set $dir 3 | set $firdir 'turnw' | set $secdir 'turne'} | if [$time > $idletime] {exec $secdir | wait 1500 | exec $firdir | wait 1500 | if [$self.dir == $dir] $idletime [$time+60]}</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Reconectar e abrir backpack</h4><p class="text-sm text-gray-400 mt-1">Reconecta e abre a backpack se desconectar.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1000 if [$ss != 1] {if [$sstime != 0] set $ss 1} | if [$connected != 1 && $ss == 1] {wait (20 * 60 * 1000) | reconnect | wait 2000 | openbpitem | set $ss 0} | if [$connected != 1 && $ss != 1] {reconnect | wait 2000 | openbpitem}</code></div></div></div>
+            </div>
+
+            <!-- Category: Movimento -->
+            <div class="hotkey-category" data-category="movimento">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">🏃‍♂️ Movimentação e Navegação</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Renovar Haste (Velocidade) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Usa haste sempre que acabar.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$hasted == 0] say 'Utani Gran Hur'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Renovar Buff de Ataque (Editável)</h4><p class="text-sm text-gray-400 mt-1">Renova utito tempo quando necessário.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$strengthtime <= 1500] say 'Utito Tempo'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Haste Inteligente (Fora de Combate)</h4><p class="text-sm text-gray-400 mt-1">Só usa haste se não estiver atacando.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1000 isnotattacking stronghaste</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Andar com WASD (Bug Map) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Permite andar com WASD.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 10 if [$key.87] {usegroundxyz $posx [$posy-7] $posz}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Passar por cima de itens (Editável)</h4><p class="text-sm text-gray-400 mt-1">Permite passar por cima de itens específicos.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 2000 allowwalk ID_DO_ITEM</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Usar Rope/Shovel Automaticamente</h4><p class="text-sm text-gray-400 mt-1">Usa rope/shovel automaticamente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 useongrounditem 3003 386 | usegrounditem 1948</code></div></div></div>
+                </div>
+            </div>
+
+            <!-- Hotkeys Avançadas: Movimento -->
+            <div class="hotkey-category" data-category="movimento">
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Dash (Movimentação Rápida)</h4><p class="text-sm text-gray-400 mt-1">Comandos para dash em todas as direções.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>movesw | moves | movese | movew | movee | movenw | moven | movene</code></div></div></div>
+            </div>
+
+            <!-- Category: Alertas -->
+            <div class="hotkey-category" data-category="alertas">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">🔔 Alertas e HUD (Interface)</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de Player na Tela</h4><p class="text-sm text-gray-400 mt-1">Toca som e pisca ao detectar player na tela.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 1000 ifplayeronscreen {playsound playeronscreen.wav | flash}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de PK na Tela</h4><p class="text-sm text-gray-400 mt-1">Avisa se PK aparecer na tela.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 foreach 'shootableplayers' $pr {if [$pr.skull >= 3] playsound monster.wav}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de Ping Alto (Lag) (Editável)</h4><p class="text-sm text-gray-400 mt-1">Avisa se o ping passar de 500ms.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$ping > 500] {playsound 'monster.wav' | flash}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de Pouca Munição (Editável)</h4><p class="text-sm text-gray-400 mt-1">Avisa quando munição estiver acabando.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$itemcount.7378 < 10] {playsound 'defaultmessage.wav'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de Pouca Capacidade (Editável)</h4><p class="text-sm text-gray-400 mt-1">Avisa quando a capacidade estiver baixa.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$cap <= 100] {playsound 'lowcap.wav'}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Mostrar Infos na Janela do Tibia (Editável)</h4><p class="text-sm text-gray-400 mt-1">Mostra informações na janela do Tibia.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 200 setcaption '$name l Exp/HR: [$exph/1000]k l Upar em: $formattime.$timetnl'</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Mostrar Contagem de Itens (Editável)</h4><p class="text-sm text-gray-400 mt-1">Mostra contagem de SDs, runas, etc.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 setpos [$screenright-100] [$screentop+10] | displaytext 'SDs: $itemcount.3155'</code></div></div></div>
+                    </div>
+                    </div>
+
+            <!-- Hotkeys Avançadas: Alertas -->
+            <div class="hotkey-category" data-category="alertas">
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta de Stamina Baixa</h4><p class="text-sm text-gray-400 mt-1">Avisa se stamina estiver abaixo de 14h.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 foreach 'allplayers' $f if [$f != $self] inc $k | if [$k >= 3] {playsound 'playeronscreen.wav' | flash} | clear $k</code></div></div></div>
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Alerta se acabar Soft Boots</h4><p class="text-sm text-gray-400 mt-1">Avisa se soft boots acabarem.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>auto 100 if [$bootsslot.id != 3549 && $winitemcount.6529 == 0] {playsound 'nosoftboots.wav' | flash}</code></div></div></div>
+                    </div>
+
+            <!-- Category: Ferramentas -->
+            <div class="hotkey-category" data-category="ferramentas">
+                <h3 class="text-3xl font-title text-yellow-400 mb-6 border-b-2 border-amber-800 pb-2">🛠️ Ferramentas e Comandos Rápidos</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Pausar/Retomar o Bot</h4><p class="text-sm text-gray-400 mt-1">Pausa ou retoma o bot.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>if [$targetingon] {stopattack | settargeting off | setcavebot off} else {settargeting on | setcavebot on}</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">"Exiva" no Alvo</h4><p class="text-sm text-gray-400 mt-1">Exiva no alvo atual.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>exivatarget</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">"Exiva" no Último "Exivado"</h4><p class="text-sm text-gray-400 mt-1">Exiva no último alvo exivado.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>exivalast</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Espiar Andar de Cima</h4><p class="text-sm text-gray-400 mt-1">Espia o andar de cima.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>spyup</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Espiar Andar de Baixo</h4><p class="text-sm text-gray-400 mt-1">Espia o andar de baixo.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>spydown</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Fechar Todas as Janelas</h4><p class="text-sm text-gray-400 mt-1">Fecha todas as janelas do cliente.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>closeallwindows</code></div></div></div>
+                    <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Deslogar com Segurança</h4><p class="text-sm text-gray-400 mt-1">Desloga com segurança (xlog).</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>xlog</code></div></div></div>
+                </div>
+            </div>
+            
+            <!-- Hotkeys Avançadas: Ferramentas -->
+            <div class="hotkey-category" data-category="ferramentas">
+                <div class="hotkey-item"><div class="bg-stone-900/80 p-4 rounded-lg"><h4 class="font-bold text-white">Pausar Targeting e Cavebot</h4><p class="text-sm text-gray-400 mt-1">Pausa e retoma targeting/cavebot com statusmessage.</p><div class="code-block mt-2"><button class="copy-btn flex items-center gap-2" onclick="copyCode(this)"><span>📋</span>Copiar</button><code>if [$targetingon || $caveboton] {statusmessage 'ElfBot NG - CaveBot Paused' | stopattack | settargeting off | setcavebot off | wait 400 | end} | if [$targetingon == 0 || $caveboton == 0] {statusmessage 'ElfBot NG - CaveBot Resumed' | settargeting on | setcavebot on | wait 400}</code></div></div></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-gray-400 py-8 mt-16">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Rei das Hotkeys. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -10,6 +10,73 @@ document.addEventListener('DOMContentLoaded', () => {
             mobileMenu.classList.toggle('hidden');
         });
     }
+
+    // --- Hotkey Dictionary Filters & Search ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const hotkeyCategories = document.querySelectorAll('.hotkey-category');
+    const searchInput = document.getElementById('search-input');
+
+    if (filterBtns.length && hotkeyCategories.length) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const cat = this.dataset.category;
+                hotkeyCategories.forEach(catDiv => {
+                    if (cat === 'all' || catDiv.dataset.category === cat) {
+                        catDiv.style.display = '';
+                    } else {
+                        catDiv.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const val = this.value.trim().toLowerCase();
+            document.querySelectorAll('.hotkey-item').forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if (text.includes(val)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    }
+
+    // --- Busca principal da index.html ---
+    const mainSearchInput = document.getElementById('main-search-input');
+    const mainSearchBtn = document.getElementById('main-search-btn');
+    if (mainSearchInput && mainSearchBtn) {
+        function goToSearch() {
+            const val = mainSearchInput.value.trim();
+            if (val) {
+                window.location.href = `dicionario.html?busca=${encodeURIComponent(val)}`;
+            }
+        }
+        mainSearchBtn.addEventListener('click', goToSearch);
+        mainSearchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') goToSearch();
+        });
+    }
+
+    // --- Preencher busca automática no dicionario.html se houver query ---
+    if (window.location.pathname.endsWith('dicionario.html')) {
+        const params = new URLSearchParams(window.location.search);
+        const busca = params.get('busca');
+        if (busca) {
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.value = busca;
+                // Disparar evento para filtrar
+                const event = new Event('input', { bubbles: true });
+                searchInput.dispatchEvent(event);
+            }
+        }
+    }
 });
 
 // Copy to Clipboard Function
