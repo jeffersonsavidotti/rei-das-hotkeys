@@ -27,4 +27,11 @@ build/
 
 # Outros
 .env
-.env.* 
+.env.* venv/
+.venv/
+env/
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
